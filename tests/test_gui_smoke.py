@@ -31,3 +31,35 @@ def test_gui_smoke():
         root.update()
     finally:
         root.destroy()
+
+def test_challenge_controls():
+    try:
+        root = tkinter.Tk()
+    except tkinter.TclError:
+        pytest.skip("无可用显示环境")
+    try:
+        from mazelab.gui import MazeApp
+        app = MazeApp(root)
+        app.start_game()
+        root.update()
+        assert app.game.optimal == 54
+        app.canvas.focus_force()
+        root.update()
+        app.canvas.event_generate("<KeyPress-h>")
+        assert app.game.hints == 1
+        app.canvas.event_generate("<KeyPress-Right>")
+        assert app.game.steps == 1
+        app.start_game()
+        assert app.game.steps == app.game.hints == 0
+        for cell in app.game.route[1:]:
+            app._move(cell)
+        assert app.phase == "won"
+        app.clear_overlays()
+        app.maze.end = app.maze.start
+        app.solve_now()
+        assert app.solve_result.path_len == 0
+        app.size_var.set("122")
+        app.regenerate()
+        assert app.phase == "idle" and "121" in app.status_var.get()
+    finally:
+        root.destroy()
