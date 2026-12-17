@@ -6,6 +6,6 @@ from .maze import Maze, Cell, DIRS, DIR_ORDER
 from .generators import GENERATORS, braid
 from .solvers import SOLVERS, SolveResult
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = ["Maze", "Cell", "DIRS", "DIR_ORDER", "GENERATORS", "SOLVERS", "SolveResult", "braid"]
