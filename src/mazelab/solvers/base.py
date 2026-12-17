@@ -15,7 +15,7 @@ class SolveResult:
               即「工作量」的主指标。
     seen：    被放入过前沿/标记过的不同节点总数，近似内存占用。
     frontier_peak：前沿数据结构的最大元素个数，直接反映空间开销差异
-              （DFS 的栈很浅，BFS 的队列很宽）。
+              （谁大谁小取决于图结构，见 docs/benchmark.md 第二节第 4 条）。
     """
 
     path: list[Cell] | None
